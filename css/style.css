@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=IBM+Plex+Mono:wght@300;400&display=swap');
+
+/* ── Variables ─────────────────────────── */
+:root {
+  --bg:           #1a1a2e;
+  --surface:      #16213e;
+  --glass:        rgba(255,255,255,0.06);
+  --border:       rgba(255,255,255,0.1);
+  --accent:       #e94560;
+  --accent-op:    #0f3460;
+  --accent-eq:    #e94560;
+  --text:         #ffffff;
+  --text-display: #f0f0f0;
+  --text-muted:   rgba(255,255,255,0.4);
+  --btn-num:      rgba(255,255,255,0.07);
+  --btn-hover:    rgba(255,255,255,0.14);
+  --shadow:       0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ── Reset ──────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body & Background ──────────────────── */
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(233,69,96,0.15)  0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(15,52,96,0.4)    0%, transparent 50%);
+}
+
+/* ── Wrapper ────────────────────────────── */
+.calc-wrapper {
+  padding: 20px;
+}
+
+/* ── Calculator Card ────────────────────── */
+.calculator {
+  background: var(--glass);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px;
+  width: 360px;
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 0 60px rgba(233,69,96,0.08);
+}
+
+/* ── Logo ───────────────────────────────── */
+.calc-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.accent { color: var(--accent); }
+
+/* ── Display ────────────────────────────── */
+.display {
+  background: rgba(0,0,0,0.4);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.display-expression {
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--text-display);
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.2;
+  transition: font-size 0.2s ease;
+}
+
+.display-result {
+  font-size: 1rem;
+  color: var(--text-muted);
+  min-height: 1.5em;
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+/* ── Scientific Toggle ──────────────────── */
+.sci-toggle {
+  display: block;
+  width: 100%;
+  background: rgba(0,206,201,0.08);
+  border: 1px solid rgba(0,206,201,0.2);
+  border-radius: 10px;
+  color: #00cec9;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  padding: 7px 0;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sci-toggle:hover {
+  background: rgba(0,206,201,0.16);
+  box-shadow: 0 0 14px rgba(0,206,201,0.2);
+}
+
+/* ── Scientific Panel ───────────────────── */
+.sci-panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-bottom 0.25s ease;
+  margin-bottom: 0;
+}
+
+.sci-panel.open {
+  max-height: 160px;
+  opacity: 1;
+  margin-bottom: 12px;
+}
+
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* ── Button Base ────────────────────────── */
+.btn {
+  height: 54px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  outline: none;
+}
+
+/* Press effect */
+.btn:active {
+  transform: scale(0.93);
+}
+
+/* Ripple overlay */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:active::after { opacity: 1; }
+
+/* ── Number buttons ─────────────────────── */
+.btn-num {
+  background: var(--btn-num);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-num:hover { background: var(--btn-hover); }
+
+/* ── Function buttons (AC, ⌫) ────────────── */
+.btn-fn {
+  background: rgba(233,69,96,0.15);
+  color: var(--accent);
+  border-color: rgba(233,69,96,0.2);
+}
+.btn-fn:hover { background: rgba(233,69,96,0.25); }
+
+/* ── Operator buttons ───────────────────── */
+.btn-op {
+  background: rgba(15,52,96,0.6);
+  color: #60a5fa;
+  border-color: rgba(96,165,250,0.2);
+  font-size: 1.25rem;
+}
+.btn-op:hover { background: rgba(15,52,96,0.9); }
+
+/* Active/selected operator */
+.btn-op.active-op {
+  background: rgba(96,165,250,0.3);
+  border-color: #60a5fa;
+  box-shadow: 0 0 16px rgba(96,165,250,0.3);
+}
+
+/* ── Equals button ──────────────────────── */
+.btn-eq {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-size: 1.35rem;
+  box-shadow: 0 8px 24px rgba(233,69,96,0.35);
+}
+.btn-eq:hover {
+  background: #ff5c74;
+  box-shadow: 0 8px 32px rgba(233,69,96,0.5);
+}
+
+/* ── Scientific buttons ─────────────────── */
+.btn-sci {
+  background: rgba(0,206,201,0.08);
+  color: #00cec9;
+  border-color: rgba(0,206,201,0.2);
+  font-size: 0.85rem;
+  height: 46px;
+}
+.btn-sci:hover {
+  background: rgba(0,206,201,0.18);
+  box-shadow: 0 0 12px rgba(0,206,201,0.2);
+}
+
+/* ── Main Button Grid ───────────────────── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .btn        { height: 52px; font-size: 0.95rem; }
+  .btn-sci    { height: 42px; font-size: 0.78rem; }
+  .sci-grid   { gap: 8px; }
+  .btn-grid   { gap: 10px; }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator | CodeAlpha</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div class="calc-wrapper">
+
+    <!-- ── CALCULATOR CARD ──────────────── -->
+    <div class="calculator">
+
+      <!-- Logo -->
+      <div class="calc-logo">CALC<span class="accent">.</span></div>
+
+      <!-- Display Screen -->
+      <div class="display">
+        <div class="display-result" id="result"></div>
+        <div class="display-expression" id="expression">0</div>
+      </div>
+
+      <!-- Scientific Toggle -->
+      <button class="sci-toggle" id="sciToggle">
+        <span id="sciToggleLabel">SCI ▾</span>
+      </button>
+
+      <!-- Scientific Button Panel -->
+      <div class="sci-panel" id="sciPanel">
+        <div class="sci-grid">
+          <button class="btn btn-sci" data-action="scientific" data-value="sin">sin</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="cos">cos</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="tan">tan</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="sqrt">√</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="square">x²</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="log">log</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="pi">π</button>
+          <button class="btn btn-sci" data-action="scientific" data-value="e">e</button>
+        </div>
+      </div>
+
+      <!-- Button Grid -->
+      <div class="btn-grid">
+
+        <!-- Row 1: Clear, Delete, %, ÷ -->
+        <button class="btn btn-fn"  data-action="clear">AC</button>
+        <button class="btn btn-fn"  data-action="delete">⌫</button>
+        <button class="btn btn-op"  data-action="percent">%</button>
+        <button class="btn btn-op"  data-action="operator" data-value="/">÷</button>
+
+        <!-- Row 2: 7, 8, 9, × -->
+        <button class="btn btn-num" data-action="number" data-value="7">7</button>
+        <button class="btn btn-num" data-action="number" data-value="8">8</button>
+        <button class="btn btn-num" data-action="number" data-value="9">9</button>
+        <button class="btn btn-op"  data-action="operator" data-value="*">×</button>
+
+        <!-- Row 3: 4, 5, 6, − -->
+        <button class="btn btn-num" data-action="number" data-value="4">4</button>
+        <button class="btn btn-num" data-action="number" data-value="5">5</button>
+        <button class="btn btn-num" data-action="number" data-value="6">6</button>
+        <button class="btn btn-op"  data-action="operator" data-value="-">−</button>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <button class="btn btn-num" data-action="number" data-value="1">1</button>
+        <button class="btn btn-num" data-action="number" data-value="2">2</button>
+        <button class="btn btn-num" data-action="number" data-value="3">3</button>
+        <button class="btn btn-op"  data-action="operator" data-value="+">+</button>
+
+        <!-- Row 5: +/-, 0, ., = -->
+        <button class="btn btn-num" data-action="toggle">+/−</button>
+        <button class="btn btn-num" data-action="number" data-value="0">0</button>
+        <button class="btn btn-num" data-action="decimal">.</button>
+        <button class="btn btn-eq"  data-action="equals">=</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>
